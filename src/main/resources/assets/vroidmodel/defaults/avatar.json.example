@@ -1,0 +1,28 @@
+{
+  "_comment": "Copy into an avatar folder as avatar.json. Every key is optional.",
+  "avatarFile": "avatar.vrm",
+  "targetHeight": 0,
+  "scale": 1.0,
+  "useSlotFallbackFiles": true,
+  "armor": {
+    "minecraft:netherite_helmet": "crown.vrm",
+    "mymod:copper_helmet": "crown.vrm"
+  },
+  "armorSettings": {
+    "crown.vrm": {
+      "hideAvatarMeshes": [],
+      "hideAvatarMaterials": ["HAIR"],
+      "keepVroidBody": false,
+      "dyeable": true,
+      "dyeMode": "grayscale",
+      "bindPose": "auto",
+      "tint": [1, 1, 1, 1]
+    },
+    "_feet.vrm": {
+      "bone": "leftFoot",
+      "offset": [0, 0.02, 0],
+      "rotation": [0, 0, 0],
+      "scale": 1.0
+    }
+  }
+}

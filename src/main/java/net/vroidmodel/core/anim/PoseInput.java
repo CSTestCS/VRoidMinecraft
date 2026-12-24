@@ -1,0 +1,48 @@
+package net.vroidmodel.core.anim;
+
+public final class PoseInput {
+   public double x;
+   public double y;
+   public double z;
+   public float bodyYawDeg;
+   public float headYawDeg;
+   public float pitchDeg;
+   public float walkPos;
+   public float walkSpeed;
+   public boolean crouching;
+   public float swimAmount;
+   public boolean inWater;
+   public boolean fallFlying;
+   public boolean sleeping;
+   public boolean riding;
+   public float attackAnim;
+   public boolean attackRightArm = true;
+   public boolean leftHanded;
+   public float ageTicks;
+   public String rightArmPose = "EMPTY";
+   public String leftArmPose = "EMPTY";
+   public String expression = "neutral";
+   public float moveForward;
+   public float moveLeft;
+   public float verticalSpeed;
+   public boolean onGround = true;
+   public boolean sprinting;
+   public boolean climbing;
+   public boolean creativeFlying;
+   public boolean vehicleLiving;
+   public String useAnim = "NONE";
+   public boolean useRightHand = true;
+   public boolean holdingWeapon;
+   public float bedDirX;
+   public float bedDirZ;
+   public float firstPersonHoldDeg;
+   public float windX;
+   public float windY;
+   public float windZ;
+   public float zombieArmsDeg;
+   public AnimationClip emote;
+   public float emoteTime;
+   public String emoteName;
+   public int light;
+   public int overlay;
+}

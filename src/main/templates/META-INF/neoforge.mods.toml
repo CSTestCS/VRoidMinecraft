@@ -1,0 +1,31 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "vroidmodel"
+version = "${mod_version}"
+displayName = "VRoid Avatar"
+authors = "Contagion"
+logoFile = "vroidmodel_icon.png"
+description = '''
+Client-side: show yourself, other players and mobs as VRoid/VRM avatars with .vrm armor,
+expressions, hair/skirt physics, emotes, held items, wet variants and characters you can talk to.
+'''
+
+[[mixins]]
+config = "vroidmodel.mixins.json"
+
+[[dependencies.vroidmodel]]
+modId = "neoforge"
+type = "required"
+versionRange = "${neoforge_version_range}"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.vroidmodel]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "CLIENT"

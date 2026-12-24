@@ -1,0 +1,13 @@
+{
+  "_how": "Rename to my_lines.json (any name ending in .json works) and /vroid reload. Lines here add to the built-in ones. Optional [tags] limit who says a line: personality (cheerful, grumpy, shy, brave, curious, dramatic, sleepy, wise), mood (happy, content, sad, scared, angry, tired), relation to you (friend, known, stranger, disliked). Placeholders: {name} {player} {other} {biome} {weather} {time} {like} {hobby} {mob} {item} {ago}.",
+  "greet.friend": [
+    "[cheerful] {player}! I baked you an imaginary pie!",
+    "[grumpy,friend] Oh, it's you. Good. I mean... whatever."
+  ],
+  "chat.q": [
+    "{other}, do you ever wonder what the villagers are whispering about?"
+  ],
+  "enemy.warn": [
+    "[brave] A {mob}! Everyone behind me!"
+  ]
+}

@@ -1,0 +1,736 @@
+{
+ "greet.first": [
+  "Oh! Hello there. I'm {name}.",
+  "[cheerful] Hi hi! I'm {name}! Who are you? Wait, don't tell me - {player}, right? You look like a {player}.",
+  "[cheerful] A new face! I'm {name}, nice to meet you, {player}!",
+  "[grumpy] Hm. A visitor. I'm {name}. Don't touch anything.",
+  "[grumpy] Who are you supposed to be? ...{player}. Fine. I'm {name}.",
+  "[shy] Oh... um, hi. I'm {name}. Sorry, I don't talk to many people.",
+  "[shy] H-hello. You can call me {name}... if you want.",
+  "[brave] Halt! ...Oh, you're friendly. I'm {name}. I keep watch around here.",
+  "[curious] Ooh, who are you? Where did you come from? I'm {name}, by the way!",
+  "[curious] {player}? What a name! I'm {name}. Tell me everything about yourself.",
+  "[dramatic] At last, a visitor worthy of my company! I am {name}.",
+  "[dramatic] Fate has brought us together, {player}. I am {name}.",
+  "[sleepy] *yawn* Oh... hello. I'm {name}. Is it morning already?",
+  "[wise] Welcome, traveller. They call me {name}.",
+  "[wise] I had a feeling someone would come by today. I am {name}."
+ ],
+ "greet.known": [
+  "Oh, hello again, {player}.",
+  "Hey {player}.",
+  "[cheerful] {player}! You came back!",
+  "[grumpy] You again. What is it this time?",
+  "[shy] Oh, {player}... hi again.",
+  "[brave] Good to see you, {player}. All quiet here.",
+  "[curious] {player}! What have you been up to? Anything exciting?",
+  "[dramatic] {player} returns! The story continues!",
+  "[sleepy] Mm... hi {player}. I was just resting my eyes.",
+  "[wise] Ah, {player}. Sit a while."
+ ],
+ "greet.friend": [
+  "{player}! I'm so glad to see you.",
+  "[cheerful] {player}!! My favourite person! Hi hi hi!",
+  "[grumpy] Oh, it's you. ...I suppose I don't mind. Hello, {player}.",
+  "[shy] {player}! I was hoping you'd come by.",
+  "[brave] There's my friend! Good to see you safe, {player}.",
+  "[curious] {player}! I saved up so many questions for you!",
+  "[dramatic] My dearest {player}! The day is bright again!",
+  "[sleepy] {player}... you're here. That makes everything cosy.",
+  "[wise] My friend. It warms me to see you, {player}."
+ ],
+ "greet.disliked": [
+  "Oh. It's you.",
+  "What do you want, {player}?",
+  "[cheerful] Oh... hi, {player}. I'm trying to stay positive about you.",
+  "[grumpy] Go bother someone else, {player}.",
+  "[shy] P-please don't hurt me again...",
+  "[brave] I'm keeping my eye on you, {player}.",
+  "[dramatic] You dare show your face here?",
+  "[wise] I haven't forgotten, {player}. But I'll listen."
+ ],
+ "bye": [
+  "Bye, {player}.",
+  "See you around.",
+  "Take care out there.",
+  "[cheerful] Bye bye! Come back soon!",
+  "[grumpy] Finally. I mean... goodbye.",
+  "[shy] Bye... it was nice talking.",
+  "[brave] Stay safe, {player}. Watch out after dark.",
+  "[curious] Bye! Bring back a story next time!",
+  "[dramatic] Farewell! Until destiny reunites us!",
+  "[sleepy] Bye... time for a nap, I think.",
+  "[wise] Go well, {player}."
+ ],
+ "bye.friend": [
+  "Come back soon, okay?",
+  "[cheerful] Bye {player}! I'll miss you already!",
+  "[grumpy] Don't get yourself hurt out there. ...What? I don't care. Much.",
+  "[shy] Bye {player}... I'll be right here.",
+  "[brave] Watch your back out there, friend.",
+  "[dramatic] Parting is such sweet sorrow, {player}!",
+  "[wise] Our paths will cross again soon, my friend."
+ ],
+ "name": [
+  "I'm {name}.",
+  "[cheerful] {name}! It's a good name, right?",
+  "[grumpy] {name}. Remember it, I won't say it again.",
+  "[shy] It's {name}... nobody ever asks.",
+  "[dramatic] I am {name}! Remember it well!",
+  "[wise] I am called {name}. A name is just a little coat we wear."
+ ],
+ "howareyou": [
+  "[happy] Pretty good, actually!",
+  "[happy,cheerful] Wonderful! Everything is wonderful today!",
+  "[happy,grumpy] ...Fine. Better than usual, if you must know.",
+  "[happy,dramatic] Splendid! Simply splendid!",
+  "[content] Not bad. Can't complain.",
+  "[content,grumpy] I could complain. But I won't. Today.",
+  "[content,wise] Content. That is enough.",
+  "[content,curious] Good! I was just wondering about something.",
+  "[sad] Not great, honestly.",
+  "[sad,shy] I'm... okay. Just a bit down.",
+  "[sad,dramatic] Woe! Such woe! You wouldn't understand.",
+  "[sad,cheerful] I'm trying to smile, but it's hard today.",
+  "[scared] I'm scared. There's something out there.",
+  "[scared,brave] On edge. Something's not right around here.",
+  "[angry] Annoyed. Very annoyed.",
+  "[angry,grumpy] Terrible. Everything is terrible.",
+  "[tired] So sleepy...",
+  "[tired,sleepy] I'd be better after a nap. Or three."
+ ],
+ "self": [
+  "I like {like}. And {hobby}, when I get the chance.",
+  "My favourite thing? {like}, definitely.",
+  "I spend most days {hobby}.",
+  "[cheerful] I love {like}! And {hobby}! And you! Well, maybe.",
+  "[grumpy] I like {like}. And being left alone. Mostly being left alone.",
+  "[shy] I like {like}... is that weird?",
+  "[brave] I keep this place safe. In my free time, {hobby}.",
+  "[curious] I like {like}, and {hobby}. And finding out about everything else!",
+  "[dramatic] I live for {like}! It's my passion!",
+  "[sleepy] I like naps. And {like}. And napping near {like}.",
+  "[wise] I find peace in {like}, and in {hobby}.",
+  "I'd love to live in {biomeLike} someday.",
+  "[grumpy] Don't ever take me to {biomeDislike}."
+ ],
+ "biome.like": [
+  "I love it here. {biome} is the best place in the world.",
+  "[cheerful] {biome}! My favourite! Isn't it wonderful?",
+  "[grumpy] This place is... acceptable. Fine. I like it.",
+  "[dramatic] {biome}! My heart sings!",
+  "[wise] I always feel at home in {biome}."
+ ],
+ "biome.dislike": [
+  "I really don't like {biome}.",
+  "[grumpy] {biome}. Ugh. Of all places.",
+  "[shy] {biome} makes me nervous...",
+  "[dramatic] Why must we suffer {biome}?!",
+  "[wise] {biome} teaches patience. I'm still learning."
+ ],
+ "biome.forest": [
+  "So many trees. I like the shade.",
+  "[curious] I wonder what lives deeper in these woods.",
+  "[scared] The forest gets creepy at night.",
+  "[wise] Old trees remember a lot."
+ ],
+ "biome.plains": [
+  "Lots of open sky around here.",
+  "[cheerful] You can see for miles! I love the grass.",
+  "[grumpy] Flat. Very flat. Nothing to look at.",
+  "[sleepy] The grass is perfect for napping."
+ ],
+ "biome.desert": [
+  "It's so hot here.",
+  "[grumpy] Sand. Everywhere. In everything.",
+  "[curious] I heard there are temples buried under the sand.",
+  "[dramatic] I'm melting! Melting!"
+ ],
+ "biome.snowy": [
+  "Brr, it's cold.",
+  "[cheerful] Snow! Let's build something!",
+  "[grumpy] My feet are frozen.",
+  "[wise] Snow makes the world quiet."
+ ],
+ "biome.ocean": [
+  "I like the sound of the waves.",
+  "[curious] What do you think is out past the horizon?",
+  "[shy] Deep water scares me a little.",
+  "[dramatic] The endless sea! So romantic!"
+ ],
+ "biome.jungle": [
+  "Everything here is so green.",
+  "[curious] Did you hear that? Something's in the vines.",
+  "[grumpy] Too many leaves. Too many bugs."
+ ],
+ "biome.swamp": [
+  "It smells funny here.",
+  "[grumpy] Mud. Lovely. Just lovely.",
+  "[curious] I heard witches live in swamps.",
+  "[scared] Something splashed over there..."
+ ],
+ "biome.mountains": [
+  "The view from up here is amazing.",
+  "[brave] I'd climb all the way to the top.",
+  "[shy] It's a long way down...",
+  "[wise] Mountains make you feel small. That's good sometimes."
+ ],
+ "biome.savanna": [
+  "It's warm and dry here.",
+  "[cheerful] Those flat trees are funny!",
+  "[sleepy] Perfect weather for lazing about."
+ ],
+ "biome.cave": [
+  "It's so dark down here.",
+  "[scared] I don't like caves. Things live in caves.",
+  "[curious] I wonder how deep this goes.",
+  "[brave] Stay close. Caves are dangerous."
+ ],
+ "biome.mushroom": [
+  "Giant mushrooms! Weird.",
+  "[curious] Do you think the mushrooms can hear us?",
+  "[cheerful] It's like a dream here!"
+ ],
+ "biome.nether": [
+  "It's way too hot here.",
+  "[scared] I want to go home. Now.",
+  "[dramatic] We're doomed! DOOMED!",
+  "[brave] Stay sharp. Everything here wants to hurt us."
+ ],
+ "biome.end": [
+  "It's so empty here.",
+  "[scared] Those tall things keep staring at me.",
+  "[wise] Even here, at the edge of everything, the stars shine."
+ ],
+ "weather.rain.like": [
+  "I love the rain.",
+  "[cheerful] Rain! Let's splash in the puddles!",
+  "[sleepy] Rain is perfect for sleeping.",
+  "[wise] Rain washes everything clean.",
+  "[curious] Do you think the rain tastes different here?"
+ ],
+ "weather.rain.dislike": [
+  "Ugh, rain again.",
+  "[grumpy] Wet. I'm wet. I hate being wet.",
+  "[dramatic] The sky weeps, and so do I!",
+  "[shy] I wish I had somewhere dry to hide.",
+  "[cheerful] Rain's not so bad... I guess... it's a bit bad."
+ ],
+ "weather.thunder": [
+  "That thunder is so loud!",
+  "[scared] I really don't like storms.",
+  "[brave] A storm like this brings out the monsters. Stay alert.",
+  "[dramatic] The heavens rage!",
+  "[curious] I wonder what makes the lightning.",
+  "[sleepy] How is anyone supposed to sleep through this?"
+ ],
+ "weather.snow": [
+  "It's snowing!",
+  "[cheerful] Snowflakes! I caught one!",
+  "[grumpy] Snow. Cold, wet, sky dust.",
+  "[wise] Every snowflake is different, they say."
+ ],
+ "weather.clear": [
+  "Nice weather today.",
+  "[grumpy] Not a cloud in the sky. Suspicious."
+ ],
+ "weather.clear.morning": [
+  "What a lovely morning.",
+  "[cheerful] Good morning, sunshine!",
+  "[sleepy] Morning already? Five more minutes...",
+  "[wise] Each morning is a fresh start."
+ ],
+ "weather.clear.day": [
+  "The sun feels nice.",
+  "[cheerful] Such a nice day!",
+  "[sleepy] The sun is so warm. I could nap right here.",
+  "[curious] I wonder how far I could walk before sunset."
+ ],
+ "weather.clear.evening": [
+  "The sun's going down.",
+  "[scared] It'll be dark soon. That's when they come out.",
+  "[dramatic] What a sunset! Simply breathtaking!",
+  "[wise] Evening is for remembering the day."
+ ],
+ "weather.clear.night": [
+  "Look at all those stars.",
+  "[scared] I don't like the night. Too many noises.",
+  "[brave] I'll keep watch tonight.",
+  "[curious] Do you think anyone lives on the moon?",
+  "[sleepy] It's late. Way past bedtime."
+ ],
+ "memory.none": [
+  "Nothing much has happened lately.",
+  "[curious] I'm waiting for something interesting to happen!",
+  "[sleepy] Mostly I've been napping.",
+  "[wise] A quiet life has few stories. That's not a bad thing."
+ ],
+ "memory.recall.player_hit_me": [
+  "You hit me {ago}. I haven't forgotten.",
+  "[grumpy] You hit me {ago}! Don't think I'll forget that.",
+  "[shy] {ago}... you hurt me. Why did you do that?",
+  "[dramatic] {ago} you struck me! The pain lingers still!",
+  "[wise] You hit me {ago}. I'm choosing to believe it was an accident.",
+  "[cheerful] You bonked me {ago}! But I'm over it. Mostly."
+ ],
+ "memory.recall.player_gift": [
+  "You gave me {item} {ago}. That was really nice.",
+  "[cheerful] Remember the {item} you gave me {ago}? Best day ever!",
+  "[grumpy] The {item} {ago}... it was fine. It was nice. Thank you. There.",
+  "[shy] I still think about the {item} you gave me {ago}...",
+  "[dramatic] The {item}! {ago}! I shall treasure it forever!"
+ ],
+ "memory.recall.player_killed": [
+  "I saw what you did to that {victim} {ago}.",
+  "[scared] You killed that {victim} {ago}. Please don't do that to me.",
+  "[grumpy] {ago} you took down a {victim}. Hope it was worth it.",
+  "[brave] That {victim} {ago}... was it a threat? I hope so.",
+  "[wise] The {victim} you fought {ago}. Every life leaves an echo.",
+  "[dramatic] The poor {victim}! {ago}! I saw it all!"
+ ],
+ "memory.recall.player_hit_other": [
+  "I saw you hit {victim} {ago}. That wasn't nice.",
+  "[grumpy] {victim} told me what you did {ago}. Well, I saw it.",
+  "[shy] You hurt {victim} {ago}... I was so scared."
+ ],
+ "memory.recall.talked_player": [
+  "We talked {ago}. I liked that.",
+  "[cheerful] Remember our chat {ago}? Let's do it again!",
+  "[sleepy] We talked {ago}... or did I dream that?"
+ ],
+ "memory.recall.attacked_by": [
+  "A {mob} attacked me {ago}. It was horrible.",
+  "[brave] A {mob} came at me {ago}. I gave it a piece of my mind.",
+  "[scared] {ago} a {mob} attacked me. I still have nightmares.",
+  "[dramatic] {ago}! A {mob}! I barely escaped with my life!"
+ ],
+ "memory.recall.friend_died": [
+  "I lost my friend {other} {ago}. I miss them.",
+  "[cheerful] {other} died {ago}... I try to remember the happy times.",
+  "[grumpy] {other}'s gone. {ago}. Don't want to talk about it.",
+  "[shy] {other}... {ago}... sorry, I can't.",
+  "[dramatic] {other}! Taken from us {ago}! The world is darker without them!",
+  "[wise] {other} passed on {ago}. They live on in what they taught me."
+ ],
+ "memory.recall.saw_death": [
+  "I saw {other} die {ago}. It was awful.",
+  "[scared] {other} died right in front of me {ago}.",
+  "[wise] I watched {other} pass {ago}. Life is fragile here."
+ ],
+ "memory.recall.chatted": [
+  "I had a nice talk with {other} {ago}.",
+  "[cheerful] {other} and I chatted {ago}! They're great!",
+  "[grumpy] {other} talked my ear off {ago}."
+ ],
+ "opinion.nobody": [
+  "I don't really know anyone around here.",
+  "[shy] I don't have many friends...",
+  "[grumpy] I keep to myself."
+ ],
+ "opinion.unknown": [
+  "{other}? Never heard of them.",
+  "[curious] {other}? Who's that? Are they nice?"
+ ],
+ "opinion.gone": [
+  "{other}... they're gone now.",
+  "[sad] Please don't remind me of {other}.",
+  "[wise] {other} was one of the good ones. I miss them."
+ ],
+ "opinion.like": [
+  "{other}? They're great!",
+  "[cheerful] {other} is my best friend!",
+  "[grumpy] {other} is... tolerable. Better than most.",
+  "[shy] I really like {other}. Don't tell them.",
+  "[dramatic] {other} is a treasure!",
+  "[wise] {other} has a good heart."
+ ],
+ "opinion.neutral": [
+  "{other}? They're alright.",
+  "[grumpy] {other}. Eh.",
+  "[curious] {other} is interesting. Hard to read.",
+  "[sleepy] {other}? They're fine. Kind of loud."
+ ],
+ "opinion.dislike": [
+  "I don't get along with {other}.",
+  "[grumpy] Don't get me started on {other}.",
+  "[shy] {other} scares me a bit.",
+  "[dramatic] {other}? Insufferable!",
+  "[wise] {other} and I see the world differently."
+ ],
+ "opinion.ask": [
+  "Have you seen {third} lately?",
+  "What do you think of {third}?",
+  "[curious] So, what's the deal with {third}?",
+  "[grumpy] {third} was being weird again."
+ ],
+ "compliment.reply": [
+  "Aw, thank you!",
+  "[friend] You always know what to say, {player}.",
+  "[disliked] ...Thanks. I guess that's a start.",
+  "[cheerful] Really?! You're the best!",
+  "[grumpy] Flattery won't get you anywhere. ...Thanks, though.",
+  "[shy] Oh! Um... thank you... *blushes*",
+  "[brave] Kind words. I'll remember them.",
+  "[curious] Do you really think so? Why?",
+  "[dramatic] Finally, someone who sees the real me!",
+  "[sleepy] That's nice... thanks...",
+  "[wise] Kindness given is kindness returned."
+ ],
+ "insult.reply": [
+  "Hey! That's not nice.",
+  "[friend] Wow. I thought we were friends, {player}.",
+  "[cheerful] Ouch. That hurt my feelings a little.",
+  "[grumpy] Oh yeah? Well, you smell like zombie.",
+  "[shy] ...okay. I'll just go then.",
+  "[brave] Say that again, I dare you.",
+  "[curious] Why would you say that?",
+  "[dramatic] How DARE you! I've never been so insulted!",
+  "[sleepy] Rude. I'm too tired for this.",
+  "[wise] Your words say more about your mood than about me."
+ ],
+ "unknown": [
+  "Huh?",
+  "I don't follow.",
+  "Sorry, what?",
+  "[cheerful] Ha! I have no idea what that means, but okay!",
+  "[grumpy] Speak sense or don't speak at all.",
+  "[shy] Um... I don't understand...",
+  "[curious] What does that mean? Explain!",
+  "[dramatic] Riddles! You speak in riddles!",
+  "[sleepy] Mm? Sorry, I zoned out.",
+  "[wise] Perhaps. Perhaps not."
+ ],
+ "smalltalk": [
+  "I've been thinking about {like} all day.",
+  "Not much happening today.",
+  "[cheerful] Did you know clouds are just sky blankets? I made that up.",
+  "[grumpy] Everyone's so noisy today.",
+  "[shy] I found a nice quiet spot earlier.",
+  "[brave] I chased off something suspicious earlier. Probably a chicken.",
+  "[curious] Why do you think pigs like carrots so much?",
+  "[dramatic] Today I saw the most beautiful flower. I wept.",
+  "[sleepy] I had the strangest dream about {like}.",
+  "[wise] The little things matter most, I think."
+ ],
+ "gift.thanks": [
+  "A {item}? For me? Thank you!",
+  "[cheerful] {item}! I love it! Thank you thank you!",
+  "[grumpy] {item}. Hm. ...Thank you.",
+  "[shy] For me? Oh, {player}... thank you.",
+  "[dramatic] A gift! A {item}! I'm overwhelmed!",
+  "[wise] A thoughtful gift. Thank you, {player}."
+ ],
+ "hurt.player": [
+  "Ow! What was that for?",
+  "Hey! Stop it!",
+  "[cheerful] Ouch! Not funny, {player}!",
+  "[grumpy] Hit me again and see what happens.",
+  "[shy] Eek! P-please stop!",
+  "[brave] You'll regret that.",
+  "[dramatic] Betrayal!",
+  "[wise] Was that necessary?",
+  "[friend] {player}?! I thought we were friends!"
+ ],
+ "hurt.monster": [
+  "Ow! Get away!",
+  "[brave] Is that all you've got, {mob}?",
+  "[scared] Help! Somebody help!",
+  "[dramatic] I'm wounded! Avenge me!"
+ ],
+ "enemy.warn": [
+  "Watch out, a {mob}!",
+  "There's a {mob} over there!",
+  "[scared] A {mob}! Hide!",
+  "[brave] A {mob}. I'll handle this.",
+  "[grumpy] Ugh, a {mob}. Just what we needed.",
+  "[curious] Is that a {mob}? Don't get too close!",
+  "[dramatic] A {mob}! We're all doomed!",
+  "[sleepy] A {mob}? Can't it come back tomorrow?"
+ ],
+ "enemy.attack": [
+  "Take that!",
+  "Back off, {mob}!",
+  "[brave] Not on my watch, {mob}!",
+  "[grumpy] Get lost, you overgrown pest!",
+  "[cheerful] Bonk! Ha!",
+  "[dramatic] Feel my wrath, foul {mob}!",
+  "[wise] Leave now, {mob}, and no one else gets hurt."
+ ],
+ "enemy.flee": [
+  "Run!",
+  "I'm out of here!",
+  "[scared] Nope nope nope!",
+  "[shy] Help! Somebody!",
+  "[dramatic] Flee! Flee for your lives!",
+  "[grumpy] Not today, {mob}!",
+  "[brave] Tactical retreat!",
+  "[sleepy] Running is not in my nap schedule!"
+ ],
+ "enemy.taunt": [
+  "Is that all you've got?",
+  "[brave] Come on then, {mob}!",
+  "[grumpy] You call that an attack?"
+ ],
+ "enemy.defeated": [
+  "Got it!",
+  "Phew, that's the last of it.",
+  "We did it!",
+  "And stay down, {mob}!",
+  "[brave] Ha! Who's next?",
+  "[cheerful] Yay! We won!",
+  "[grumpy] Good riddance, {mob}.",
+  "[shy] Is it... is it gone?",
+  "[dramatic] Victory is ours!",
+  "[wise] Peace returns, for now.",
+  "[sleepy] Great. Now can I go back to sleep?",
+  "[curious] Huh, what do you think it dropped?",
+  "[scared] Oh thank goodness...",
+  "[friend] We make a good team, {player}!"
+ ],
+ "death.friend": [
+  "No! {other}!",
+  "[cheerful] {other}? No... no no no...",
+  "[grumpy] {other}... you idiot. Why...",
+  "[shy] {other}! *sobs*",
+  "[brave] {other}! I'll avenge you!",
+  "[dramatic] {other}! NOOOO!",
+  "[wise] Rest well, {other}."
+ ],
+ "death.saw": [
+  "Oh no...",
+  "Did... did {other} just...?",
+  "[scared] That could have been me!",
+  "[wise] Poor {other}.",
+  "[grumpy] That's grim."
+ ],
+ "player.near": [
+  "Hi {player}!",
+  "Oh, hey {player}.",
+  "[cheerful] {player}! Over here!",
+  "[grumpy] Oh. {player}.",
+  "[shy] ...hi {player}.",
+  "[curious] {player}! Got a minute?",
+  "[dramatic] Behold, it is {player}!",
+  "[sleepy] Mm, {player}...",
+  "[friend] {player}! Missed you!",
+  "[disliked] Ugh, {player}'s here."
+ ],
+ "weather.start.rain": [
+  "Here comes the rain.",
+  "[grumpy] Great. Rain.",
+  "[cheerful] Rain! Puddle time!",
+  "[sleepy] Ooh, rain. Nap weather."
+ ],
+ "weather.start.thunder": [
+  "A storm's rolling in!",
+  "[scared] Thunder! I hate thunder!",
+  "[brave] Storm's coming. Stay together.",
+  "[dramatic] The sky is angry!"
+ ],
+ "weather.stop": [
+  "The rain stopped!",
+  "[cheerful] Sunshine's back!",
+  "[grumpy] Finally."
+ ],
+ "time.morning": [
+  "Good morning!",
+  "[sleepy] *yawn* Morning already?",
+  "[cheerful] Rise and shine!",
+  "[wise] A new day begins."
+ ],
+ "time.night": [
+  "It's getting dark.",
+  "[scared] Night time... I don't like it.",
+  "[brave] Night watch begins.",
+  "[sleepy] Bedtime!"
+ ],
+ "meet.hello": [
+  "Hi there! I don't think we've met. I'm {name}.",
+  "[cheerful] Hello hello! I'm {name}! Who are you?",
+  "[grumpy] You. Who are you? I'm {name}, I live here.",
+  "[shy] Um, h-hi... I'm {name}.",
+  "[brave] Hey! New around here? I'm {name}.",
+  "[curious] Hi! I'm {name}. Where are you from?",
+  "[dramatic] Greetings, stranger! I am {name}!",
+  "[sleepy] Oh... hi. I'm {name}. Have we met? I forget things.",
+  "[wise] Hello, friend. I am {name}."
+ ],
+ "meet.reply": [
+  "Nice to meet you, {other}! I'm {name}.",
+  "[cheerful] I'm {name}! We're going to be great friends, {other}!",
+  "[grumpy] {name}. Don't make it weird.",
+  "[shy] I'm... {name}. Nice to meet you, {other}.",
+  "[curious] I'm {name}! Ooh, what's your favourite thing, {other}?",
+  "[dramatic] I am {name}, and this is the beginning of a legendary friendship!",
+  "[sleepy] {name}. Nice to meet you. *yawn*",
+  "[wise] I am {name}. Well met, {other}."
+ ],
+ "chat.q": [
+  "Hey {other}, how's your day going?",
+  "{other}, have you seen anything interesting today?",
+  "Do you like {like}, {other}?",
+  "What are you up to, {other}?",
+  "[cheerful] {other}! Isn't today great?",
+  "[grumpy] {other}, did you hear that noise last night?",
+  "[shy] Um, {other}... can I sit with you?",
+  "[brave] {other}, did you see any monsters around?",
+  "[curious] {other}, what do you think is over that hill?",
+  "[curious] {other}, why is the sky blue? You'd know, right?",
+  "[dramatic] {other}! You won't believe what happened to me!",
+  "[sleepy] {other}... is it nap time yet?",
+  "[wise] What's on your mind today, {other}?"
+ ],
+ "chat.a": [
+  "Pretty good, thanks!",
+  "Not much. Just {hobby}.",
+  "Same as always, really.",
+  "[cheerful] Everything's great! I've been {hobby}!",
+  "[grumpy] Ask me tomorrow. Or never.",
+  "[shy] Oh, um... it's okay. I was just {hobby}.",
+  "[brave] All clear on my side. I've been on patrol.",
+  "[curious] I found a weird rock! Well, I think it's a rock.",
+  "[dramatic] My day? An absolute rollercoaster of emotions!",
+  "[sleepy] I was asleep until you asked. Zzz...",
+  "[wise] I've been thinking about {like}. It's simple, but it makes me happy."
+ ],
+ "chat.react": [
+  "Ha, I know what you mean.",
+  "Huh. Interesting.",
+  "Fair enough.",
+  "[cheerful] Yay!",
+  "[grumpy] Hmph.",
+  "[shy] Oh... okay.",
+  "[curious] Really? Tell me more!",
+  "[dramatic] Incredible!",
+  "[sleepy] Mm-hmm...",
+  "[wise] Indeed."
+ ],
+ "react.agree": [
+  "Totally.",
+  "I was just thinking that.",
+  "Same here.",
+  "[cheerful] Yes! Exactly!",
+  "[grumpy] For once, I agree.",
+  "[dramatic] You took the words right out of my mouth!",
+  "[wise] Well said."
+ ],
+ "react.disagree": [
+  "Really? I don't think so.",
+  "I actually like it.",
+  "[grumpy] You're wrong, but okay.",
+  "[cheerful] Aw, it's not that bad!",
+  "[dramatic] I couldn't disagree more!",
+  "[wise] We see it differently. That's fine."
+ ],
+ "react.neutral": [
+  "I don't mind it either way.",
+  "It's alright, I guess.",
+  "[sleepy] Anywhere's good for a nap."
+ ],
+ "memory.tell.player_hit_me": [
+  "{player} hit me {ago}. Can you believe it?",
+  "[dramatic] {player} attacked me {ago}! Unprovoked!",
+  "[shy] {player} hurt me {ago}... I'm scared of them now."
+ ],
+ "memory.tell.player_gift": [
+  "{player} gave me {item} {ago}!",
+  "[cheerful] Guess what? {player} gave me {item} {ago}!",
+  "[grumpy] {player} gave me {item} {ago}. Not bad."
+ ],
+ "memory.tell.player_killed": [
+  "I saw {player} kill a {victim} {ago}.",
+  "[scared] {player} killed a {victim} {ago}! Right in front of me!",
+  "[wise] {player} took a {victim}'s life {ago}. I wonder why."
+ ],
+ "memory.tell.player_hit_other": [
+  "{player} hit {victim} {ago}! I saw it.",
+  "[grumpy] {player} went after {victim} {ago}. Typical."
+ ],
+ "memory.tell.talked_player": [
+  "I talked with {player} {ago}.",
+  "[cheerful] {player} came by to chat {ago}! They're so nice!",
+  "[grumpy] {player} talked my ear off {ago}."
+ ],
+ "memory.tell.attacked_by": [
+  "A {mob} attacked me {ago}!",
+  "[brave] I fought off a {mob} {ago}!",
+  "[scared] A {mob} came after me {ago}. I barely got away.",
+  "[dramatic] {ago}, a {mob}! I nearly perished!"
+ ],
+ "memory.tell.saw_death": [
+  "I saw {other} die {ago}.",
+  "[scared] {other} died {ago}. It could've been us.",
+  "[wise] {other} passed {ago}. Life is short."
+ ],
+ "memory.react.bad": [
+  "That's terrible!",
+  "Oh no...",
+  "[grumpy] Figures.",
+  "[cheerful] Oh no! Are you okay?",
+  "[shy] That's so scary...",
+  "[brave] If it happens again, call me.",
+  "[dramatic] Unthinkable!",
+  "[wise] Stay careful from now on."
+ ],
+ "memory.react.good": [
+  "That's great!",
+  "Lucky you!",
+  "[grumpy] Hmph. Nobody gives ME anything.",
+  "[cheerful] Aww, that's so sweet!",
+  "[curious] Really? What was it like?",
+  "[dramatic] How marvellous!",
+  "[wise] Kindness is worth remembering."
+ ],
+ "grief.tell": [
+  "I keep thinking about {lost}.",
+  "I miss {lost} so much.",
+  "[grumpy] {lost} would've hated this weather. ...I miss them.",
+  "[cheerful] {lost} would've loved today. I'm trying to smile for them.",
+  "[dramatic] Why did it have to be {lost}?!",
+  "[wise] {lost} taught me a lot. I'll carry that."
+ ],
+ "grief.comfort": [
+  "I'm here for you.",
+  "{lost} was lucky to have a friend like you.",
+  "[cheerful] Want to go look at {like} together? It might help.",
+  "[grumpy] ...Yeah. I miss {lost} too.",
+  "[shy] *sits quietly beside you*",
+  "[wise] Grief is love with nowhere to go. It gets softer, in time."
+ ],
+ "grief.awkward": [
+  "Oh... um. Sorry.",
+  "[grumpy] Yeah, well. These things happen.",
+  "[sleepy] That's sad... *yawn* sorry.",
+  "[curious] What happened to them?"
+ ],
+ "gossip.ask": [
+  "What do you think of {player}?",
+  "Have you met {player}?",
+  "[curious] So, {player}. What's their story?",
+  "[grumpy] That {player} keeps wandering around here.",
+  "[shy] Is {player} nice? They talked to me."
+ ],
+ "gossip.player.good": [
+  "{player}? I like them!",
+  "[cheerful] {player} is the best!",
+  "[grumpy] {player} is... alright. Don't tell them I said that.",
+  "[wise] {player} has a kind heart."
+ ],
+ "gossip.player.bad": [
+  "{player}? Stay away from them.",
+  "[grumpy] Don't trust {player}.",
+  "[shy] {player} scares me.",
+  "[dramatic] {player} is a menace!",
+  "[wise] {player} has some growing up to do."
+ ],
+ "gossip.player.neutral": [
+  "{player}? They seem okay.",
+  "[curious] {player} is a mystery.",
+  "[sleepy] {player}... yeah, they exist."
+ ],
+ "gossip.player.unknown": [
+  "Never met them.",
+  "[curious] Who's {player}? Are they nice?",
+  "[grumpy] Don't know, don't care."
+ ]
+}
