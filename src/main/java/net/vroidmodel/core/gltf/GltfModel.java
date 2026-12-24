@@ -585,6 +585,8 @@ public final class GltfModel {
    }
 
    public static final class Image {
+      /** Set once the image has been decoded; null until then or when nothing in it is see-through. */
+      public volatile Coverage coverage;
       public byte[] data;
       public String mimeType = "image/png";
       public String name = "";
@@ -615,6 +617,24 @@ public final class GltfModel {
       public int parent = -1;
       public int[] children = new int[0];
       public float[] morphWeights;
+   }
+
+   /** A coarse picture of where an image is see-through, for effects that can't sample it. */
+   public static final class Coverage {
+      private static final int N = 256;
+      private final boolean[] solid = new boolean[N * N];
+
+      public Coverage(int[] px, int w, int h) {
+         for (int y = 0; y < N; y++) {
+            for (int x = 0; x < N; x++) {
+               this.solid[y * N + x] = px[(int)((y + 0.5F) * h / N) * w + (int)((x + 0.5F) * w / N)] >>> 24 >= 64;
+            }
+         }
+      }
+
+      public boolean solid(float u, float v) {
+         return this.solid[Math.floorMod((int)Math.floor(v * N), N) * N + Math.floorMod((int)Math.floor(u * N), N)];
+      }
    }
 
    public static final class Primitive {

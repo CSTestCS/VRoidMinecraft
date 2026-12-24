@@ -404,13 +404,13 @@ public final class VRoidModelClient {
                                                                                     ((RequiredArgumentBuilder)Cmd.argument(
                                                                                              "avatar", StringArgumentType.string()
                                                                                           )
-                                                                                          .suggests(AVATARS)
+                                                                                          .suggests(Cmd.suggestions(AVATARS))
                                                                                           .executes(
                                                                                              c -> assign(c, StringArgumentType.getString(c, "avatar"), null)
                                                                                           ))
                                                                                        .then(
                                                                                           Cmd.argument("player", StringArgumentType.word())
-                                                                                             .suggests(PLAYERS)
+                                                                                             .suggests(Cmd.suggestions(PLAYERS))
                                                                                              .executes(
                                                                                                 c -> assign(
                                                                                                    c,
@@ -425,7 +425,7 @@ public final class VRoidModelClient {
                                                                            ((LiteralArgumentBuilder)Cmd.literal("clear").executes(c -> clear(c, null)))
                                                                               .then(
                                                                                  Cmd.argument("player", StringArgumentType.word())
-                                                                                    .suggests(PLAYERS)
+                                                                                    .suggests(Cmd.suggestions(PLAYERS))
                                                                                     .executes(c -> clear(c, StringArgumentType.getString(c, "player")))
                                                                               )
                                                                         ))
@@ -447,7 +447,7 @@ public final class VRoidModelClient {
                                                                   .then(((LiteralArgumentBuilder)Cmd.literal("status").executes(c -> {
                                                                      status(Cmd.src(c), null);
                                                                      return 1;
-                                                                  })).then(Cmd.argument("player", StringArgumentType.word()).suggests(PLAYERS).executes(c -> {
+                                                                  })).then(Cmd.argument("player", StringArgumentType.word()).suggests(Cmd.suggestions(PLAYERS)).executes(c -> {
                                                                      status(Cmd.src(c), StringArgumentType.getString(c, "player"));
                                                                      return 1;
                                                                   }))))
@@ -456,15 +456,15 @@ public final class VRoidModelClient {
                                                                         .then(Cmd.literal("clear").executes(c -> mobClear(Cmd.src(c)))))
                                                                      .then(
                                                                         ((RequiredArgumentBuilder)Cmd.argument("avatar", StringArgumentType.string())
-                                                                              .suggests(MOB_AVATARS)
+                                                                              .suggests(Cmd.suggestions(MOB_AVATARS))
                                                                               .executes(c -> mob(Cmd.src(c), StringArgumentType.getString(c, "avatar"), null)))
                                                                            .then(
                                                                               Cmd.argument("variant", StringArgumentType.string())
-                                                                                 .suggests(
+                                                                                 .suggests(Cmd.suggestions(
                                                                                     (ctx, b) -> suggestVariants(
                                                                                        MANAGER.pack(StringArgumentType.getString(ctx, "avatar")), b
                                                                                     )
-                                                                                 )
+                                                                                 ))
                                                                                  .executes(
                                                                                     c -> mob(
                                                                                        Cmd.src(c),
@@ -599,15 +599,15 @@ public final class VRoidModelClient {
                                           .then(
                                              Cmd.literal("variant")
                                                 .then(
-                                                   ((RequiredArgumentBuilder)Cmd.argument("variant", StringArgumentType.string()).suggests((ctx, b) -> {
+                                                   ((RequiredArgumentBuilder)Cmd.argument("variant", StringArgumentType.string()).suggests(Cmd.suggestions((ctx, b) -> {
                                                          Minecraft mc = Minecraft.getInstance();
                                                          return suggestVariants(
                                                             mc.player == null ? null : MANAGER.pack(MANAGER.avatarFor(mc.player.getUUID())), b
                                                          );
-                                                      }).executes(c -> variant(c, StringArgumentType.getString(c, "variant"), null)))
+                                                      })).executes(c -> variant(c, StringArgumentType.getString(c, "variant"), null)))
                                                       .then(
                                                          Cmd.argument("player", StringArgumentType.word())
-                                                            .suggests(PLAYERS)
+                                                            .suggests(Cmd.suggestions(PLAYERS))
                                                             .executes(
                                                                c -> variant(
                                                                   c, StringArgumentType.getString(c, "variant"), StringArgumentType.getString(c, "player")
@@ -656,11 +656,11 @@ public final class VRoidModelClient {
                                                    Cmd.literal("add")
                                                       .then(
                                                          Cmd.argument("spec", StringArgumentType.greedyString())
-                                                            .suggests(ENTITY_TYPES)
+                                                            .suggests(Cmd.suggestions(ENTITY_TYPES))
                                                             .executes(c -> mobsAdd(Cmd.src(c), StringArgumentType.getString(c, "spec")))
                                                       )
                                                 ))
-                                             .then(Cmd.literal("remove").then(Cmd.argument("type", StringArgumentType.greedyString()).suggests((ctx, b) -> {
+                                             .then(Cmd.literal("remove").then(Cmd.argument("type", StringArgumentType.greedyString()).suggests(Cmd.suggestions((ctx, b) -> {
                                                 for (String k : MANAGER.config().mobs.randomMobs.keySet()) {
                                                    if (k.startsWith(b.getRemaining())) {
                                                       b.suggest(k);
@@ -668,7 +668,7 @@ public final class VRoidModelClient {
                                                 }
 
                                                 return b.buildFuture();
-                                             }).executes(c -> mobsRemove(Cmd.src(c), StringArgumentType.getString(c, "type").trim()))))
+                                             })).executes(c -> mobsRemove(Cmd.src(c), StringArgumentType.getString(c, "type").trim()))))
                                        ))
                                     .then(
                                        ((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)Cmd.literal("emote").executes(c -> {
@@ -684,13 +684,13 @@ public final class VRoidModelClient {
                                                       Cmd.argument("on", BoolArgumentType.bool())
                                                          .then(
                                                             Cmd.argument("name", StringArgumentType.greedyString())
-                                                               .suggests((ctx, b) -> {
+                                                               .suggests(Cmd.suggestions((ctx, b) -> {
                                                                   for (String n : EmotePlayer.available().names()) {
                                                                      b.suggest(n);
                                                                   }
 
                                                                   return b.buildFuture();
-                                                               })
+                                                               }))
                                                                .executes(
                                                                   c -> {
                                                                      String n = StringArgumentType.getString(c, "name");
@@ -724,13 +724,13 @@ public final class VRoidModelClient {
                                                          )
                                                    )
                                              ))
-                                          .then(Cmd.argument("name", StringArgumentType.greedyString()).suggests((ctx, b) -> {
+                                          .then(Cmd.argument("name", StringArgumentType.greedyString()).suggests(Cmd.suggestions((ctx, b) -> {
                                              for (String n : EmotePlayer.available().names()) {
                                                 b.suggest(n);
                                              }
 
                                              return b.buildFuture();
-                                          }).executes(c -> {
+                                          })).executes(c -> {
                                              String n = StringArgumentType.getString(c, "name");
                                              if (EmotePlayer.available().get(n) == null) {
                                                 Cmd.src(c).sendError(Component.literal("[VRoid] No emote called " + n));
@@ -785,7 +785,7 @@ public final class VRoidModelClient {
                            .then(((LiteralArgumentBuilder)Cmd.literal("items").executes(c -> {
                               items(Cmd.src(c), null);
                               return 1;
-                           })).then(Cmd.argument("player", StringArgumentType.word()).suggests(PLAYERS).executes(c -> {
+                           })).then(Cmd.argument("player", StringArgumentType.word()).suggests(Cmd.suggestions(PLAYERS)).executes(c -> {
                               items(Cmd.src(c), StringArgumentType.getString(c, "player"));
                               return 1;
                            }))))
@@ -870,7 +870,7 @@ public final class VRoidModelClient {
                      AnimationSpeeds sp = MANAGER.config().animationSpeeds;
                      Cmd.src(c).sendFeedback(Component.literal("[VRoid] global x" + sp.global + ", " + sp.clips));
                      return 1;
-                  })).then(Cmd.argument("animation", StringArgumentType.word()).suggests((ctx, b) -> {
+                  })).then(Cmd.argument("animation", StringArgumentType.word()).suggests(Cmd.suggestions((ctx, b) -> {
                      b.suggest("global");
 
                      for (String n : MANAGER.config().animationSpeeds.clips.keySet()) {
@@ -878,7 +878,7 @@ public final class VRoidModelClient {
                      }
 
                      return b.buildFuture();
-                  }).then(Cmd.argument("multiplier", FloatArgumentType.floatArg(0.0F, 10.0F)).executes(c -> {
+                  })).then(Cmd.argument("multiplier", FloatArgumentType.floatArg(0.0F, 10.0F)).executes(c -> {
                      String a = StringArgumentType.getString(c, "animation");
                      float m = FloatArgumentType.getFloat(c, "multiplier");
                      AnimationSpeeds sp = MANAGER.config().animationSpeeds;
@@ -919,7 +919,7 @@ public final class VRoidModelClient {
                .then(
                   ((RequiredArgumentBuilder)Cmd.argument("wet", BoolArgumentType.bool()).executes(c -> setWet(c, null)))
                      .then(
-                        Cmd.argument("player", StringArgumentType.word()).suggests(PLAYERS).executes(c -> setWet(c, StringArgumentType.getString(c, "player")))
+                        Cmd.argument("player", StringArgumentType.word()).suggests(Cmd.suggestions(PLAYERS)).executes(c -> setWet(c, StringArgumentType.getString(c, "player")))
                      )
                )
          );

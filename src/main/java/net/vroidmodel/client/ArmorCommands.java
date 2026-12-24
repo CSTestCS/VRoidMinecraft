@@ -69,20 +69,20 @@ final class ArmorCommands {
                   Cmd.literal("define")
                      .then(
                         Cmd.argument("spec", StringArgumentType.greedyString())
-                           .suggests(DEFINE)
+                           .suggests(Cmd.suggestions(DEFINE))
                            .executes(c -> define(Cmd.src(c), StringArgumentType.getString(c, "spec")))
                      )
                ))
-            .then(Cmd.literal("clear").then(Cmd.argument("item", StringArgumentType.greedyString()).suggests((ctx, b) -> {
+            .then(Cmd.literal("clear").then(Cmd.argument("item", StringArgumentType.greedyString()).suggests(Cmd.suggestions((ctx, b) -> {
                List<String> all = new ArrayList<>(SLOTS);
                all.addAll(manager().config().armorDefinitions.keySet());
                return suggest(b, b.getRemaining(), all);
-            }).executes(c -> clear(Cmd.src(c), StringArgumentType.getString(c, "item").trim())))))
+            })).executes(c -> clear(Cmd.src(c), StringArgumentType.getString(c, "item").trim())))))
          .then(
             Cmd.literal("material")
                .then(
                   Cmd.argument("spec", StringArgumentType.greedyString())
-                     .suggests(MATERIAL)
+                     .suggests(Cmd.suggestions(MATERIAL))
                      .executes(c -> material(Cmd.src(c), StringArgumentType.getString(c, "spec")))
                )
          );

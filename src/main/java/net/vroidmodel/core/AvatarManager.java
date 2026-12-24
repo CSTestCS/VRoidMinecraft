@@ -20,6 +20,7 @@ import java.util.regex.Pattern;
 import net.vroidmodel.config.ModConfig;
 import net.vroidmodel.core.anim.AnimationLibrary;
 import net.vroidmodel.core.item.ArmorModel;
+import net.vroidmodel.core.item.ArmorSkin;
 import net.vroidmodel.core.wet.WetnessTracker;
 
 public final class AvatarManager {
@@ -621,6 +622,7 @@ public final class AvatarManager {
       Map<ArmorModel, Integer> metals = new HashMap<>();
       Map<ArmorModel, String> palettes = new HashMap<>();
       Map<ArmorModel, Integer> trims = new HashMap<>();
+      Map<ArmorModel, ArmorSkin> skins = new HashMap<>();
       Map<ArmorModel, Float> opacities = new HashMap<>();
       Map<ArmorModel, Float> glows = new HashMap<>();
       Map<ArmorModel, Float> shines = new HashMap<>();
@@ -700,6 +702,11 @@ public final class AvatarManager {
                      trims.put(piece, w.trim());
                   }
 
+                  ArmorSkin skin = this.skinFor(w, look, pk.res.fallback());
+                  if (!skin.isEmpty()) {
+                     skins.put(piece, skin);
+                  }
+
                   float op = this.opacityFor(piece, look);
                   if (op < 0.999F) {
                      opacities.put(piece, op);
@@ -777,6 +784,7 @@ public final class AvatarManager {
 
       rt.setPalettes(palettes);
       rt.setTrims(trims);
+      rt.setSkins(skins);
       rt.setOpacities(opacities);
       rt.setBodyTint(this.tintFor(subject));
       if (rt != s.last) {
@@ -890,6 +898,16 @@ public final class AvatarManager {
       }
 
       return "armor/" + pk.res.key() + parts + (pk.viaLike ? " (the " + pk.look.material() + " model)" : "") + (pk.res.fallback() ? " (slot fallback)" : "");
+   }
+
+   private ArmorSkin skinFor(AvatarManager.Worn w, AvatarManager.Look look, boolean fallback) {
+      String armor = look.likePalette() != null ? bothLayers(look.likePalette()) : w.armorLayers();
+      boolean paint = fallback && armor != null && this.config.fallbackArmorColors && this.config.paintsFallbackArmor();
+      return new ArmorSkin(w.slot(), armor, this.config.armorTrims ? w.trimLayers() : null, paint);
+   }
+
+   private static String bothLayers(String texture) {
+      return texture.replace("/humanoid_leggings/", "/humanoid/") + ";" + texture.replace("/humanoid/", "/humanoid_leggings/");
    }
 
    private AvatarManager.Pick resolve(AvatarPack pack, UUID id, AvatarManager.Worn w, boolean useWet) {
@@ -1310,7 +1328,26 @@ public final class AvatarManager {
       }
    }
 
-   public record Worn(String itemId, String slot, int dye, float durability, String palette, int trim, String material, String baseItem) {
+   /**
+    * @param armorLayers the item's armor textures and
+    * @param trimLayers  its trim's, both written as {@link ArmorSkin} describes, or null
+    */
+   public record Worn(
+      String itemId,
+      String slot,
+      int dye,
+      float durability,
+      String palette,
+      int trim,
+      String material,
+      String baseItem,
+      String armorLayers,
+      String trimLayers
+   ) {
+      public Worn(String itemId, String slot, int dye, float durability, String palette, int trim, String material, String baseItem) {
+         this(itemId, slot, dye, durability, palette, trim, material, baseItem, null, null);
+      }
+
       public Worn(String itemId, String slot, int dye, float durability, String palette, int trim, String material) {
          this(itemId, slot, dye, durability, palette, trim, material, null);
       }

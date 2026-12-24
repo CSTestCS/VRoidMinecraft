@@ -140,6 +140,17 @@ public final class PaletteMap {
    }
 
    public interface Source {
+      /** Returned while a texture is still being painted. */
+      Object PENDING = new Object();
+
+      /**
+       * The garment's texture with the armor's and trim's pixels on it, {@link #PENDING}, or null if this material can't be painted.
+       *
+       * @param multiply colour for the parts that are not painted, or -1
+       * @param scheme   palette key to recolour those parts with instead, or null
+       */
+      Object skinned(Object model, int material, ArmorSkin skin, boolean gray, int multiply, String scheme);
+
       Object texture(Object var1, int var2, String var3);
 
       int tint(String var1);

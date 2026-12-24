@@ -38,8 +38,12 @@ Armor extras (see FORMAT.md in the source for details):
   diamond_chestplate+gems.vrm                             an extra model worn with the piece, with
                                                           its own prefixes/settings (~2+gems, +gems@50)
   empty_head.vrm  empty_chest.vrm  empty_legs.vrm  empty_feet.vrm   only while that slot is bare
-  _head.vrm ... _feet.vrm fallbacks are tinted with the colours of the vanilla armor they stand for.
-  Armor trims colour the most vibrant part of the armor model with the trim material.
+  _head.vrm ... _feet.vrm fallbacks get the pixels of the armor they stand for painted on, fitted to
+                                                          the model; its own texture stays on as shading
+                                                          (resource packs and modded armor work too)
+  Armor trims are painted onto every armor model the same way, with their real pattern and colours.
+  config.json: "fallbackArmorColorMode": "texture" (default), or "tint" / "recolor" to only take over
+  the armor's colours; "fallbackArmorColors": false leaves fallbacks alone; "armorTrims": false hides trims.
   Sheep given an avatar wear one random clothing item (armor/wool*.vrm if present) in their wool colour.
 
 Zombies: 10% of zombies/husks/drowned appear as a random avatar (green tint, drowned teal).
@@ -54,7 +58,8 @@ Distant avatars update at half rate (>24 blocks) and skip physics (>48 blocks) (
 Avatars load on first use in the background and unload after 3 unused minutes, so many avatar
 folders cost nothing; textures are loaded on demand and scaled to 1024 px (performance.maxTextureSize).
 
-Iron, gold, copper and diamond armor models get a metallic shine (config: armorMaterials).
+Iron, gold, copper and diamond armor models mirror their surroundings like polished metal
+(config: armorMaterials, metallicArmor).
 Models are smooth-shaded on load (config: smoothNormals, smoothingAngle).
 
 config.json:

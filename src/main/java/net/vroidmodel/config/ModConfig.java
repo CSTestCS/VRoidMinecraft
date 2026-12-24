@@ -47,7 +47,8 @@ public final class ModConfig {
    public ModConfig.Performance performance = new ModConfig.Performance();
    public ModConfig.WetShine wetShine = new ModConfig.WetShine();
    public boolean fallbackArmorColors = true;
-   public String fallbackArmorColorMode = "tint";
+   /** "texture" paints the Minecraft armor onto the model, "tint" and "recolor" only take over its colours. */
+   public String fallbackArmorColorMode = "texture";
    public boolean armorTrims = true;
    public Map<String, ModConfig.Assignment> players = new LinkedHashMap<>();
    public float scale = 1.0F;
@@ -61,8 +62,8 @@ public final class ModConfig {
    public boolean autoBlink = true;
    public boolean wetVariantEnabled = false;
    public int dryingTimeSeconds = 120;
-   public int configVersion = 2;
-   static final int CURRENT_VERSION = 2;
+   public int configVersion = 3;
+   static final int CURRENT_VERSION = 3;
    public int lightSourceRadius = 4;
    public float lightSourceDryingMultiplier = 4.0F;
    public boolean heldLightSourcesCount = true;
@@ -144,7 +145,12 @@ public final class ModConfig {
                   c.dryingTimeSeconds = 120;
                }
 
-               c.configVersion = 2;
+               if (c.configVersion < 3 && "tint".equalsIgnoreCase(c.fallbackArmorColorMode)) {
+                  // "tint" was the old default, so it's in every config file; "texture" replaces it.
+                  c.fallbackArmorColorMode = "texture";
+               }
+
+               c.configVersion = CURRENT_VERSION;
                c.fillDefaults();
                c.save(file);
                return c;
@@ -160,6 +166,11 @@ public final class ModConfig {
       ModConfig c = new ModConfig();
       c.save(file);
       return c;
+   }
+
+   /** Whether armor without a model of its own gets the Minecraft armor painted on. */
+   public boolean paintsFallbackArmor() {
+      return !"tint".equalsIgnoreCase(this.fallbackArmorColorMode) && !"recolor".equalsIgnoreCase(this.fallbackArmorColorMode);
    }
 
    void migrateArmorLooks() {
@@ -402,7 +413,7 @@ public final class ModConfig {
       }
 
       if (this.fallbackArmorColorMode == null || this.fallbackArmorColorMode.isBlank()) {
-         this.fallbackArmorColorMode = "tint";
+         this.fallbackArmorColorMode = "texture";
       }
 
       if (this.thirdPersonDistance <= 0.0F) {

@@ -20,6 +20,7 @@ import net.vroidmodel.core.anim.PoseInput;
 import net.vroidmodel.core.anim.SocketSettings;
 import net.vroidmodel.core.gltf.GltfModel;
 import net.vroidmodel.core.item.ArmorModel;
+import net.vroidmodel.core.item.ArmorSkin;
 import net.vroidmodel.core.math.VMath;
 import net.vroidmodel.core.physics.PhysicsBuilder;
 import net.vroidmodel.core.physics.PhysicsSettings;
@@ -194,6 +195,12 @@ public final class AvatarRuntime {
                   }
                }
             }
+         }
+      }
+
+      for (int ix = 0; ix < items.size(); ix++) {
+         if (itemBinds.get(ix).fit != null) {
+            TorsoFit.apply(this.batches, items.get(ix), this.skel, this.humanoid, this.avatar.height);
          }
       }
 
@@ -972,10 +979,12 @@ public final class AvatarRuntime {
          if (b.fromItem && b.owner instanceof ArmorModel a) {
             Integer var9 = metals.get(a);
             b.metal = var9 != null ? var9 : -1;
+            b.wetShine = false;
             Float k = strengths.get(a);
             b.metalStrength = k != null ? k : strength;
          } else {
             b.metal = -1;
+            b.wetShine = false;
          }
       }
    }
@@ -985,6 +994,7 @@ public final class AvatarRuntime {
          for (DrawBatch b : this.batches) {
             if (b.metal == -1) {
                b.metal = color;
+               b.wetShine = true;
                b.metalStrength = strength;
             }
          }
@@ -1001,6 +1011,12 @@ public final class AvatarRuntime {
       for (DrawBatch b : this.batches) {
          Integer t = b.fromItem && b.owner instanceof ArmorModel a ? trims.get(a) : null;
          b.trim = t != null ? t : -1;
+      }
+   }
+
+   public void setSkins(Map<ArmorModel, ArmorSkin> skins) {
+      for (DrawBatch b : this.batches) {
+         b.skin = b.fromItem && b.owner instanceof ArmorModel a ? skins.get(a) : null;
       }
    }
 
@@ -1028,6 +1044,7 @@ public final class AvatarRuntime {
          for (DrawBatch b : this.batches) {
             if (!b.fromItem) {
                b.metal = rgb;
+               b.wetShine = false;
                b.metalStrength = strength;
             }
          }

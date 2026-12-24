@@ -17,6 +17,7 @@ import net.minecraft.client.renderer.entity.state.ArmedEntityRenderState;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.entity.state.SheepRenderState;
+import net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -58,6 +59,8 @@ import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.item.equipment.trim.ArmorTrim;
 import net.minecraft.world.item.equipment.trim.TrimMaterial;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.ClientHooks;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.vroidmodel.client.compat.RunicSurvivalCompat;
 import net.vroidmodel.client.social.MobEmotes;
 import net.vroidmodel.client.social.SocialEngine;
@@ -67,6 +70,7 @@ import net.vroidmodel.core.AvatarManager;
 import net.vroidmodel.core.AvatarPack;
 import net.vroidmodel.core.AvatarRuntime;
 import net.vroidmodel.core.DrawBatch;
+import net.vroidmodel.core.ReflectionMap;
 import net.vroidmodel.core.anim.EmoteSet;
 import net.vroidmodel.core.anim.ExpressionPicker;
 import net.vroidmodel.core.anim.PoseInput;
@@ -94,8 +98,6 @@ public final class VrmRenderBridge {
    public static final Map<UUID, List<AvatarManager.Worn>> LAST_WORN = new ConcurrentHashMap<>();
    private static final Map<AvatarRuntime, long[]> TIMES = Collections.synchronizedMap(new WeakHashMap<>());
    private static final Map<AvatarRuntime, float[]> LAST_ROOT = Collections.synchronizedMap(new WeakHashMap<>());
-   private static final float[] L0 = norm(0.2F, 1.0F, -0.7F);
-   private static final float[] L1 = norm(-0.2F, 1.0F, 0.7F);
    private static final float[] PM = new float[16];
    private static final float[] NM = new float[9];
    private static final float[] M = new float[16];
@@ -277,7 +279,21 @@ public final class VrmRenderBridge {
                }
             }
 
-            out.add(new AvatarManager.Worn(id, SLOT_NAMES[i], dye, durability, paletteKey(stack, SLOTS[i], dye), trimColor(stack), asset, base));
+            EquipmentClientInfo info = equipmentInfo(stack);
+            out.add(
+               new AvatarManager.Worn(
+                  id,
+                  SLOT_NAMES[i],
+                  dye,
+                  durability,
+                  paletteKey(stack, SLOTS[i], dye),
+                  trimColor(stack),
+                  asset,
+                  base,
+                  armorLayers(stack, info, dye),
+                  trimLayers(stack, info)
+               )
+            );
          }
       }
 
@@ -317,6 +333,94 @@ public final class VrmRenderBridge {
       TrimMaterial mat = (TrimMaterial)trim.material().value();
       TextColor tc = mat.description().getStyle().getColor();
       return tc != null ? tc.getValue() & 16777215 : TRIM_COLORS.getOrDefault(mat.paletteId().getPath(), 11579568);
+   }
+
+   /** The textures Minecraft would draw this armor with, as {@link net.vroidmodel.core.item.ArmorSkin#armor} wants them. */
+   private static String armorLayers(ItemStack stack, EquipmentClientInfo info, int dye) {
+      if (info == null) {
+         return null;
+      }
+
+      String main = layerStack(stack, info, LayerType.HUMANOID, dye);
+      String legs = layerStack(stack, info, LayerType.HUMANOID_LEGGINGS, dye);
+      return main.isEmpty() && legs.isEmpty() ? null : main + ";" + legs;
+   }
+
+   private static String layerStack(ItemStack stack, EquipmentClientInfo info, LayerType type, int dye) {
+      StringBuilder out = new StringBuilder();
+      int index = 0;
+
+      for (Layer layer : info.getLayers(type)) {
+         int tint = EquipmentLayerRenderer.getColorForLayer(layer, dye == -1 ? 0 : 0xFF000000 | dye);
+         Identifier texture = layer.getTextureLocation(type);
+
+         try {
+            IClientItemExtensions ext = IClientItemExtensions.of(stack);
+            if (ext != IClientItemExtensions.DEFAULT) {
+               tint = ext.getArmorLayerTintColor(stack, layer, index, dye == -1 ? ext.getDefaultDyeColor(stack) : 0xFF000000 | dye);
+            }
+
+            texture = ClientHooks.getArmorTexture(stack, type, layer, texture);
+         } catch (RuntimeException | LinkageError e) {
+            // Another mod's armor hook failed: the plain texture is still right for nearly everything.
+         }
+
+         index++;
+         if (tint != 0) {
+            out.append(out.isEmpty() ? "" : "+").append(texture);
+            if ((tint & 0xFFFFFF) != 0xFFFFFF) {
+               out.append(String.format("#%06X", tint & 0xFFFFFF));
+            }
+         }
+      }
+
+      return out.toString();
+   }
+
+   /** The trim's pattern and colours for both armor layers, or null. */
+   private static String trimLayers(ItemStack stack, EquipmentClientInfo info) {
+      ArmorTrim trim = stack.get(DataComponents.TRIM);
+      if (trim == null) {
+         return null;
+      }
+
+      Identifier pattern = trim.pattern().value().assetId();
+      Identifier palette = trim.material().value().paletteId();
+      if (info != null) {
+         for (EquipmentClientInfo.TrimOverride o : info.trimOverrides()) {
+            if (o.predicate().matches(trim)) {
+               pattern = o.textureId().orElse(pattern);
+               palette = o.paletteId().orElse(null);
+               break;
+            }
+         }
+      }
+
+      StringBuilder out = new StringBuilder();
+
+      for (LayerType type : new LayerType[]{LayerType.HUMANOID, LayerType.HUMANOID_LEGGINGS}) {
+         out.append(out.isEmpty() ? "" : ";").append(pattern.withPath(p -> "textures/" + type.trimAssetPrefix() + "/" + p + ".png"));
+         if (palette != null) {
+            out.append('@').append(palette.withPath(p -> "textures/palettes/" + p + ".png"));
+         }
+      }
+
+      return out.toString();
+   }
+
+   private static EquipmentClientInfo equipmentInfo(ItemStack stack) {
+      Equippable eq = stack.get(DataComponents.EQUIPPABLE);
+      if (eq == null || eq.assetId().isEmpty()) {
+         return null;
+      }
+
+      try {
+         EquipmentAssetManager mgr = ((EquipmentAssetsAccessor)Minecraft.getInstance().getEntityRenderDispatcher()).vroid$equipmentAssets();
+         EquipmentClientInfo info = mgr == null ? null : mgr.get(eq.assetId().get());
+         return info == EquipmentAssetManager.MISSING ? null : info;
+      } catch (RuntimeException | LinkageError e) {
+         return null;
+      }
    }
 
    private static String paletteKey(ItemStack stack, EquipmentSlot slot, int dye) {
@@ -544,8 +648,14 @@ public final class VrmRenderBridge {
                            lightK = lightFactor(light);
                         }
 
-                        float lk = (b.glow > 0.0F ? lightFactor(bl) : lightK) * Math.max(0.05F, b.opacity);
-                        collector.submitCustomGeometry(poseStack, RenderTypes.lightning(), (pose, vc) -> emitShine(batch, root, pose, vc, lk));
+                        float lk = b.glow > 0.0F ? lightFactor(bl) : lightK;
+                        Identifier env = TextureUploader.reflections(b.wetShine);
+                        if (env != null) {
+                           float opacity = Math.max(0.05F, b.opacity);
+                           collector.submitCustomGeometry(
+                              poseStack, RenderTypes.eyes(env), (pose, vc) -> emitReflection(batch, root, pose, vc, lk, opacity)
+                           );
+                        }
                      }
                   }
                }
@@ -640,11 +750,6 @@ public final class VrmRenderBridge {
       int darken = level != null ? level.getSkyDarken() : 0;
       float l = Math.max(block, Math.max(0, sky - darken)) / 15.0F;
       return 0.15F + 0.85F * l * l;
-   }
-
-   private static float[] norm(float x, float y, float z) {
-      float l = (float)Math.sqrt(x * x + y * y + z * z);
-      return new float[]{x / l, y / l, z / l};
    }
 
    private static void toView(DrawBatch b, float[] root, com.mojang.blaze3d.vertex.PoseStack.Pose pose) {
@@ -751,28 +856,23 @@ public final class VrmRenderBridge {
       }
    }
 
-   private static void emitShine(DrawBatch b, float[] root, com.mojang.blaze3d.vertex.PoseStack.Pose pose, VertexConsumer vc, float lightK) {
+   /**
+    * Lays the mirrored surroundings over a surface. Colour and lookup are worked out per vertex, the picture itself is sampled per pixel.
+    */
+   private static void emitReflection(
+      DrawBatch b, float[] root, com.mojang.blaze3d.vertex.PoseStack.Pose pose, VertexConsumer vc, float light, float opacity
+   ) {
       toView(b, root, pose);
       int n = b.prim.vertexCount;
       float[] vp = b.viewPos;
       float[] vn = b.viewNrm;
-      float[] uv = b.prim.uvs;
       if (b.shineCol == null || b.shineCol.length != n) {
          b.shineCol = new int[n];
+         b.shineUv = new float[n * 2];
       }
 
       int[] col = b.shineCol;
-      float tr = b.metal >> 16 & 0xFF;
-      float tg = b.metal >> 8 & 0xFF;
-      float tb = b.metal & 0xFF;
-      float k = Math.max(0.0F, Math.min(5.0F, b.metalStrength)) * lightK;
-      int tint = b.metal & 16777215;
-      float l0x = L0[0];
-      float l0y = L0[1];
-      float l0z = L0[2];
-      float l1x = L1[0];
-      float l1y = L1[1];
-      float l1z = L1[2];
+      float[] uv = b.shineUv;
 
       for (int v = 0; v < n; v++) {
          int i = v * 3;
@@ -783,67 +883,26 @@ public final class VrmRenderBridge {
          float ny = vn[i + 1];
          float nz = vn[i + 2];
          float vl = px * px + py * py + pz * pz;
-         float vx;
-         float vy;
-         float vz;
-         if (vl > 1.0E-12F) {
-            float inv = (float)(-1.0 / Math.sqrt(vl));
-            vx = px * inv;
-            vy = py * inv;
-            vz = pz * inv;
-         } else {
-            vx = 0.0F;
-            vy = 0.0F;
-            vz = 1.0F;
-         }
-
-         float ndv = nx * vx + ny * vy + nz * vz;
-         if (ndv < 0.0F) {
-            col[v] = tint;
-         } else {
-            float rx = 2.0F * ndv * nx - vx;
-            float ry = 2.0F * ndv * ny - vy;
-            float rz = 2.0F * ndv * nz - vz;
-            float s0 = Math.max(0.0F, rx * l0x + ry * l0y + rz * l0z);
-            float s1 = Math.max(0.0F, rx * l1x + ry * l1y + rz * l1z);
-            float spec = pow28(s0) + 0.6F * pow28(s1);
-            float sky = Math.max(0.0F, ry);
-            float h = ry * ry * 30.0F;
-            float env = 0.32F * sky * sky + 0.3F / (1.0F + h + 0.5F * h * h);
-            float f1 = 1.0F - ndv;
-            float f2 = f1 * f1;
-            float shine = (0.95F * spec + env + f2 * f2 * 0.3F) * k;
-            float a = Math.min(1.0F, shine);
-            float over = Math.min(0.85F, Math.max(0.0F, shine - 1.0F) * 0.3F);
-            int r = Math.round(tr + (255.0F - tr) * over);
-            int g = Math.round(tg + (255.0F - tg) * over);
-            int bl = Math.round(tb + (255.0F - tb) * over);
-            col[v] = Math.round(a * 255.0F) << 24 | r << 16 | g << 8 | bl;
-         }
+         float inv = vl > 1.0E-12F ? (float)(-1.0 / Math.sqrt(vl)) : 0.0F;
+         float vx = px * inv;
+         float vy = py * inv;
+         float vz = pz * inv;
+         float facing = nx * vx + ny * vy + nz * vz;
+         float d = 2.0F * facing;
+         uv[v * 2] = ReflectionMap.u(d * nx - vx, d * nz - vz);
+         uv[v * 2 + 1] = ReflectionMap.v(d * ny - vy);
+         col[v] = ReflectionMap.tint(b.metal, b.wetShine, b.metalStrength, facing, light, opacity);
       }
 
-      float pull = 0.9985F;
-      int[] q = b.quads();
-
-      for (int qi = 0; qi + 3 < q.length; qi += 4) {
-         int a0 = q[qi];
-         int a1 = q[qi + 1];
-         int a2 = q[qi + 2];
-         int a3 = q[qi + 3];
-         if ((col[a0] | col[a1] | col[a2] | col[a3]) >>> 24 >= 2) {
-            for (int j = qi; j < qi + 4; j++) {
-               int v = q[j];
-               int i = v * 3;
-               vc.addVertex(vp[i] * 0.9985F, vp[i + 1] * 0.9985F, vp[i + 2] * 0.9985F).setColor(col[v]);
-            }
-         }
+      for (int v : b.shineQuads()) {
+         int i = v * 3;
+         // A hair closer to the camera than the surface itself, so the two don't fight.
+         vc.addVertex(vp[i] * 0.9985F, vp[i + 1] * 0.9985F, vp[i + 2] * 0.9985F)
+            .setColor(col[v])
+            .setUv(uv[v * 2], uv[v * 2 + 1])
+            .setOverlay(OverlayTexture.NO_OVERLAY)
+            .setLight(15728880)
+            .setNormal(vn[i], vn[i + 1], vn[i + 2]);
       }
-   }
-
-   private static float pow28(float x) {
-      float x2 = x * x;
-      float x4 = x2 * x2;
-      float x8 = x4 * x4;
-      return x8 * x8 * x8 * x4;
    }
 }

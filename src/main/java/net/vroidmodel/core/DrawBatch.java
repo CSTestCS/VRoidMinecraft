@@ -1,7 +1,9 @@
 package net.vroidmodel.core;
 
+import java.util.Arrays;
 import net.vroidmodel.core.gltf.GltfModel;
 import net.vroidmodel.core.item.ArmorModel;
+import net.vroidmodel.core.item.ArmorSkin;
 import net.vroidmodel.core.item.PaletteMap;
 
 public final class DrawBatch {
@@ -25,7 +27,9 @@ public final class DrawBatch {
    public String palette;
    public int bodyTint = -1;
    public int trim = -1;
+   public ArmorSkin skin;
    private boolean baked;
+   private boolean painted;
    public float opacity = 1.0F;
    public boolean doubleSided = true;
    public float[] viewPos;
@@ -34,6 +38,10 @@ public final class DrawBatch {
    public final float[] viewM = new float[16];
    public int viewStamp = -1;
    public int[] shineCol;
+   public float[] shineUv;
+   /** The metal look is a wet film instead: only highlights, no mirrored surroundings. */
+   public boolean wetShine;
+   private int[] shineQuads;
    float[] morphPos;
    float[] morphNrm;
    public int dye = -1;
@@ -80,9 +88,24 @@ public final class DrawBatch {
 
    public Object texture() {
       this.baked = false;
+      this.painted = false;
       PaletteMap.Source src = PaletteMap.source;
       boolean recolor = this.palette != null && PaletteMap.recolor;
-      if (this.trim != -1 && src != null && !recolor) {
+      boolean pending = false;
+      if (this.skin != null && src != null) {
+         boolean gray = this.palette == null && this.dye != -1 && this.owner instanceof ArmorModel a && a.dyeGrayscale;
+         int mul = this.palette != null ? src.tint(this.palette) : -1;
+         Object t = src.skinned(this.owner, this.prim.material, this.skin, gray, mul != -1 ? mul : this.dye, recolor ? this.palette : null);
+         if (t == PaletteMap.Source.PENDING) {
+            pending = true;
+         } else if (t != null) {
+            this.baked = true;
+            this.painted = this.skin.paint();
+            return t;
+         }
+      }
+
+      if (this.trim != -1 && src != null && !recolor && !pending) {
          boolean gray = this.palette == null && this.dye != -1 && this.owner instanceof ArmorModel a && a.dyeGrayscale;
          int mul = this.palette != null ? this.schemeTint() : -1;
          if (mul == -1) {
@@ -126,6 +149,47 @@ public final class DrawBatch {
       return q;
    }
 
+   /** The quads to draw reflections on: all but the ones the texture cuts away, such as the gaps in lace. */
+   public int[] shineQuads() {
+      int img = this.owner.imageForMaterial(this.prim.material);
+      GltfModel.Coverage c = img < 0 ? null : this.owner.gltf().images.get(img).coverage;
+      if (c == null) {
+         return this.quads();
+      }
+
+      if (this.shineQuads == null) {
+         int[] q = this.quads();
+         int[] out = new int[q.length];
+         int n = 0;
+         float[] uv = this.prim.uvs;
+
+         for (int i = 0; i + 3 < q.length; i += 4) {
+            float mu = 0.0F;
+            float mv = 0.0F;
+
+            for (int k = i; k < i + 4; k++) {
+               mu += uv[q[k] * 2] / 4.0F;
+               mv += uv[q[k] * 2 + 1] / 4.0F;
+            }
+
+            int solid = c.solid(mu, mv) ? 2 : 0;
+
+            for (int k = i; k < i + 4; k++) {
+               solid += c.solid((mu + uv[q[k] * 2]) / 2.0F, (mv + uv[q[k] * 2 + 1]) / 2.0F) ? 1 : 0;
+            }
+
+            if (solid >= 3) {
+               System.arraycopy(q, i, out, n, 4);
+               n += 4;
+            }
+         }
+
+         this.shineQuads = Arrays.copyOf(out, n);
+      }
+
+      return this.shineQuads;
+   }
+
    public int glowLight(int packed) {
       if (this.glow <= 0.0F) {
          return packed;
@@ -141,8 +205,15 @@ public final class DrawBatch {
       float cr = this.color[0];
       float cg = this.color[1];
       float cb = this.color[2];
-      if (this.metal != -1) {
-         float k = 1.0F - 0.12F * Math.min(1.5F, this.metalStrength);
+      if (this.painted && this.owner instanceof ArmorModel item) {
+         // The armor brings its own colours; the material's would tint them.
+         cr = item.tint[0];
+         cg = item.tint[1];
+         cb = item.tint[2];
+      }
+
+      if (this.metal != -1 && !this.wetShine) {
+         float k = 1.0F - 0.06F * Math.min(1.5F, this.metalStrength);
          cr *= k;
          cg *= k;
          cb *= k;
